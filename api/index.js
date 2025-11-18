@@ -23,8 +23,8 @@ export default async function handler(req, res) {
     return res.status(403).json({ error: 'Access denied' });
   }
   
-  // api.advertisingreport.net 使用 50% 转接比例
-  const REVENUE_ADJUSTMENT_FACTOR = 0.5;
+  // api.advertisingreport.net 使用 100% 转接比例（不做调整）
+  const REVENUE_ADJUSTMENT_FACTOR = 1.0;
   
   // 检查是否是浏览器请求（Accept 头包含 text/html）
   const acceptHeader = req.headers.accept || '';
@@ -101,11 +101,8 @@ export default async function handler(req, res) {
       
       return data.map(item => {
         // 根据数据日期判断使用的转接比例
-        // 2025年11月1日前的数据：50%
-        // 2025年11月1日及之后的数据：60%
-        const itemDate = new Date(item.date);
-        const cutoffDate = new Date('2025-11-01');
-        const adjustmentFactor = itemDate < cutoffDate ? 0.5 : 0.6;
+        // 所有数据使用 100% 比例（不做调整）
+        const adjustmentFactor = 1.0;
         
         // 处理 revenue: 乘以调整系数
         const originalRevenue = parseFloat(item.revenue || 0);
