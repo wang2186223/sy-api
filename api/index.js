@@ -18,12 +18,12 @@ export default async function handler(req, res) {
   // 根据请求来源域名确定访问权限和转接比例
   const host = req.headers.host || '';
   
-  // 只允许 api.advertisingreport.net 访问，其他域名拒绝
-  if (!host.includes('api.advertisingreport.net')) {
+  // 只允许 ad-api.advertisingreport.net 访问，其他域名拒绝
+  if (!host.includes('ad-api.advertisingreport.net')) {
     return res.status(403).json({ error: 'Access denied' });
   }
   
-  // api.advertisingreport.net 使用 100% 转接比例（不做调整）
+  // ad-api.advertisingreport.net 使用 100% 转接比例（不做调整）
   const REVENUE_ADJUSTMENT_FACTOR = 1.0;
   
   // 检查是否是浏览器请求（Accept 头包含 text/html）
